@@ -1,0 +1,274 @@
+# 🌴 Leonida Exchange 1.3.0 · Living Dividends
+
+**What happens if you never press Sell?** Your shares can now earn income, buy more shares and keep working while you sleep. Trading still works. Holding a business through good days and bad news now gives you something else to watch.
+
+💡 This update grew out of [issue #3](https://github.com/Geovannisz/leonida-exchange/issues/3). Thank you, [@dividendlover93](https://github.com/dividendlover93), for explaining how you evaluate income stocks, why yield moves with price and what would make a buy-and-hold portfolio worth building. Those ideas shaped the entire release.
+
+## 📱 Your first payment
+
+1. Open **Market** and press **I / click RS / R3**. The calendar lists eligible symbols alphabetically. Select one to check its next cutoff and payment time. Use **Left / Right** to switch to the statement.
+2. Buy a cash long before the cutoff. For a 09:00 cutoff, buying at 08:55 qualifies. Buying after 09:00 starts you on the next cycle. There is no minimum holding period or hourly proration.
+3. Hold through the cutoff. You can then sell and keep the payment you earned. Sell earlier and the units you sold no longer qualify. There is no scheduled trading lock.
+4. Check the statement 30 minutes later. **BuckMe** is the default destination. Press **F / Y / Triangle** on either dividend page to switch future payments to reinvestment. The screen shows the current destination and the button names the next action.
+
+**Example** · 100 shares paying $0.50 earn $50 gross. The exchange withholds $5 and you receive $45 net. With reinvestment on and a payment price of $14, you get three more shares and $3 goes to BuckMe. The purchase uses the quote at payment, not the quote at cutoff.
+
+## 📊 How income and prices interact
+
+- **88 dividend-paying stocks and 11 indices** have payout policies. Six other companies retain their earnings. The two crypto assets pay nothing. Banking, fuel and consumer businesses can pay very different amounts. Conditions can raise, cut, suspend or restore a distribution.
+- **One daily decision per issuer.** The six cutoff times are 09:00, 10:30, 12:00, 14:00, 16:00 and 18:00. Estimates become declarations an hour before cutoff. The calendar shows the amount per share and yield for that cycle.
+- **Yield changes with price.** A $1 payment on a $50 share yields 2%. At $40 the same payment yields 2.5%. A higher yield can reflect a falling price. Check the company report before chasing it.
+- **Ex-dividend pricing.** The quote falls by the distribution at cutoff. Owning a share just before cutoff does not create free profit. Charts mark the event. Alerts and protective thresholds account for the adjustment. Shorts and leveraged positions receive no income and the mechanical drop is excluded from their result.
+- **Eligibility.** Unleveraged 1× longs qualify, including protected positions. Reinvestment opens or adds to an ordinary, unprotected cash holding in that symbol. If you have exited entirely, the price is too high or the purchase cannot fit, the available net amount goes to BuckMe. No automatic re-entry.
+- **Tax and accounting.** A fictional 10% withholding applies to distributions at payment. Fractional tax cents carry forward. The statement separates confirmed claims, pending cash, net earnings, tax, reinvested income and the last 12 receipts. Total P&L counts income once. BuckMe settles whole dollars and the save retains the change.
+- **Reports.** On a live chart press **F / Y / Triangle**, then use Up / Down to switch report pages. The same shortcut in **Order** opens the statement. Back returns you to where you came from.
+
+## 🏢 Corporate actions
+
+- **Special dividends** can accompany the regular payment for a healthy company on its staggered 11-day review. The extra is capped at the smaller of 0.9% of the quote and half the ordinary distribution. It does not become the next regular payment.
+- **Buybacks** can retire 1% of remaining shares on a qualifying 13-day review, up to ten times. A profitable issuer trading below its reference can qualify. The model passes part of the effect into price and future per-share payouts. Your own share count stays unchanged.
+- **2-for-1 splits** can occur once per qualifying company at or above 170% of its base price. Ten shares at $200 become twenty at $100. Cost basis, candles, alerts and contract adjustments follow the split. It waits when contract prices cannot be halved exactly.
+- **Index distributions** use independent baseline rates of 0.65%–1.55% per cycle before adjustments. LDX also considers its constituents. The exchange adjusts its basket tracking so a constituent’s ex-date does not cause a second mechanical drop.
+- **Longer campaigns** use rising valuation references for companies and sector indices. Mature issuers retain more earnings over time to moderate compounding. Prices can still fall, payments can stop and reinvestment increases exposure. These are simulation settings, never guaranteed returns.
+
+## 🎮 Trading, sleep and the HUD
+
+- The live chart now buys and sells **whole units**. Tap Up / Down for one unit or hold to accelerate. Buy respects spendable funds. Sell defaults to your full available position immediately, remembers a smaller manual selection per symbol and resets after exit or reload. Advanced orders retain margin controls. Unprotected 1× lots sell in order. Old quick-position fractions convert to cash at the saved quote.
+- **Sleep and time skips** process elapsed minutes in order, including prices, candles, news, declarations, payments, stops and alerts. Wait for catch-up before trading. Buybacks and ex-dates stay chronological. Rewinding the clock does not repay a distribution. Loading an earlier save restores that timeline.
+- **News and alerts** add corporate stories, pink and turquoise highlights, company badges and localized reports across 14 languages. In News, **F / Y / Triangle** changes alert level. Opening any phone screen clears outstanding notices. Only new events after closing can notify you. The news archive and account records remain available.
+- **In vehicles**, passive alerts work independently of permission to open the phone. Leaving a vehicle clears pending tips so old headlines do not flood the HUD. Missions and cutscenes still take priority.
+- Eligible notices use the **VISE 0.9.7 native phone feed and notification sound**, with card and toast fallbacks. A confirmed BuckMe movement shows a signed whole-dollar amount on the right for three seconds. Credits use white with a purple badge. Debits use red. The amount uses one reusable texture and no second payment sound.
+- Rejected orders show a red explanation and play a short cue. Right-stick drift no longer steals confirmation in the action bar. The Market page and log identify the installed version.
+
+## 🛠️ Settlement, saves and upgrading from 1.2.5
+
+- Sales and distributions handle an empty BuckMe account and limited capacity. Unpaid proceeds remain pending. When a native credit is required, the exchange saves a reservation first and waits for confirmation without resending it. Check the statement before repeating an order.
+- Purchases retain verified synchronous debits. Removed redundant balance scans after trades. Slow settlements and migration counts are logged. Incomplete portfolio reads retry before trading is enabled.
+- **LX6** imports previous saves through LX5 and stores claims, tax, payout preference, company state and a compact ledger. When space is tight, embedded candle history is reduced first. Keep the matching story save and `LeonidaExchange.history` together. Older versions cannot read LX6.
+- The standalone plugin and VODKA adapter were rebuilt for **VISE 0.9.7 · Windows x64 · profile 1.0.2.1**. Verified standalone 0.8.0, 0.9.0, 0.9.1 and 0.9.5 installations can upgrade in place. A missing 0.9.5 manifest can be recovered when the required components match. Unknown loaders, altered profiles and conflicting plugins can block migration. The installer preserves settings and backs up changed files.
+
+## 📦 Install or update
+
+1. Close the game. Back up your story saves and `LeonidaExchange.history` together.
+2. Run **Leonida-Setup.cmd** or extract the entire **Leonida-Exchange-1.3.0-win64.zip** and run **Install.cmd**. Pick your runner executable. The full ZIP includes VISE. Use the full installer when upgrading the runtime.
+3. If migration is blocked, keep the reported DLL intact. Use a separate clean runner or [open an issue](https://github.com/Geovannisz/leonida-exchange/issues) with the runner version, VISE version and the exact error. Never overwrite an unknown loader to force installation.
+4. Check **Market** for 1.3.0. Let the portfolio finish loading and verify holdings before your first trade. To roll back, restore the matching pre-upgrade save, history and runner files.
+
+📖 [Full controls and compatibility guide](https://github.com/Geovannisz/leonida-exchange#readme) · 💬 [Dividend discussion](https://github.com/Geovannisz/leonida-exchange/issues/3)
+
+# Leonida Exchange 1.2.5 - VISE 0.9.5
+
+- Rebuilt the Windows plugin and VODKA adapter for the official VISE 0.9.5 Windows x64 bundle.
+- Settle purchases and sales on the same BuckMe stack without the queued credit slot check. Verify the resulting balance before recording an order.
+- Upgrade verified Leonida 0.8.0, 0.9.0 and 0.9.1 runtimes with backups. Preserve existing settings, portfolio history and the 14-language installer.
+- Recognize 14 additional runner families from VISE 0.9.5 and follow the active phone grid when recovering a relocated tile.
+- Verify trades against the spendable stack, avoiding duplicate payouts when the HUD balance lags.
+- Release phone input when the home screen closes and bound recovery retries.
+- Request a native money HUD refresh once after each saved trade that changes the bank balance.
+- Delay local player incident headlines and repricing by 2–5 game minutes. Most of the response arrives in the first half of the candles.
+- Spread the leading rival’s gain across 4–10 uneven candles, with a Gaussian response averaging two thirds of the percentage loss and a 0.1% chance of exceeding it before rounding.
+- Independent outlet losses give local brands a smaller demand lift. Active effects resume from the saved candle.
+- The story save format remains LX5.
+
+# Leonida Exchange 1.2.4 · Windows installer
+
+- Choose from 14 languages, with Windows language detection.
+- Search local libraries with custom folder names. Scan a specific folder for a deeper search.
+- Show the VISE version and location before installation. Retry with a different runner after a conflict.
+- Upgrade verified VISE 0.8.0 mouse/keyboard and virtual filesystem plugins when already present.
+- Verify backups before updating. Report the exact files if recovery fails.
+
+The game plugin and scripts are unchanged from 1.2.3. The in-game log still reports 1.2.3.
+
+# Leonida Exchange 1.2.3 · Market Signals
+
+A fuel truck goes down. A distributor loses capacity. A rival starts picking up customers. **Market Signals** lets you follow that sequence from the first notification to the exact candle where each story broke. A rival can gain business while its stock still falls in a weak market. The marker tells you what happened, and the candle tells you how the price moved.
+
+### Follow a story through the chart
+
+- Select a company headline in **News** to open its chart. If the story is outside the current window, the app brings the relevant interval into view. Return to live prices or go back to the story you selected.
+- Green and red arrows indicate positive and negative events. Blue marks neutral reports, amber flags conflicting signals, and a white outline identifies the selected story. A short underline means several reports share the candle.
+- Markers follow the hourly, daily and weekly views. They use the latest 24 retained headlines, so older price history can extend beyond the news coverage. Archived stories do not create new signals.
+- Simultaneous reports now keep the same game minute. A late-night incident and its immediate price reaction no longer drift across midnight just to keep the feed in order.
+
+### Decide how much news reaches you
+
+In **News**, press **F**, **Y** or **Triangle** to cycle through four settings for the current story save.
+
+- **Essential** is the default for new saves. It prioritizes price triggers, liquidations, protective orders, tracked assets and significant events. Direct losses caused by your actions can now surface below the old 10.5% threshold.
+- **Expanded** adds broader market, economy and supply-chain updates with a separate cooldown for lower-priority stories.
+- **All** queues individual headlines, including smaller incidents and manual sales. The queue holds up to 24 reports and spaces deliveries at least 5.5 seconds apart.
+- **Off** clears pending notices. Trading, order processing and the in-app news feed continue.
+
+Close the phone to receive cards during normal play. Missions, cutscenes and phone restrictions can delay delivery. News already displayed in the app drops out of the HUD queue. Unseen stories stay eligible, and price and position alerts retain their own priority. A later event involving the same company can still reach you.
+
+### Know who is affected
+
+- Native GameUI cards replace the icon-only banner. The message itself identifies the company, sector or whole market, including a signed move when reported. Linked stories name both sides when known. If the game refuses a card, the app retries with a text toast.
+- Reworked 98 symbols with more legible silhouettes, sector pictograms and consistent spacing. Circular company portraits use a colored rim to distinguish the direction of the report. Native artwork remains available where supported.
+- Context and percentages follow all 14 supported languages. Thanks to [FranciscoGP92](https://github.com/Geovannisz/leonida-exchange/issues/4) for following up on controller behavior and missing notifications.
+
+### Phone, controllers and installation
+
+- Rebuilt the standalone plugin for **VISE 0.9.0**. The app rechecks the home grid when it moves in memory, restores the link to its tile and recognizes Shift when the tile has focus.
+- Controller recovery combines input signals, guards against accidental shoulder-button presses and waits for release before accepting a command.
+- Setup checks launcher settings, versioned folders and registered installs. It highlights the selected Bogdy version and filters candidates by executable name, architecture and runner signatures. Manual selection remains available.
+- The Windows installer includes a native loading adapter for the tested VODKA 0.8.0 executable only. It loads the verified VISE proxy when Windows supplies XInput instead. Leave native mods enabled on that build.
+
+### Updating from 1.2.2
+
+Close the game and back up your story saves and `LeonidaExchange.history` together. Run **Leonida-Setup.cmd** or extract the full Windows ZIP and run **Install.cmd**. The installer can upgrade a verified standalone VISE 0.8.0 installation. For a shared or customized runtime, use a separate runner folder with the official Windows VISE 0.9.0 files. Existing notification preferences are preserved. The account format remains LX5.
+
+# Leonida Exchange 1.2.2 · Controller recovery
+
+Thanks to [@FranciscoGP92](https://github.com/FranciscoGP92) for reporting a Bluetooth DualSense that stopped responding inside Leonida Exchange on VODKA via Americas Launcher and for following up with details in [issue #4](https://github.com/Geovannisz/leonida-exchange/issues/4).
+
+### What changed
+
+- Moving the mouse or pressing an unrelated Windows key no longer replaces controller prompts while a controller is connected. Using a phone keyboard shortcut still switches prompts.
+- A new optional input path reads ten menu actions directly from the game. It waits for all buttons to be released before accepting input and treats overlapping signals for the same button as one press.
+- The app logs the controller type and input backend on opening and records when recovery activates. No edits to bindings.ini are required.
+
+### Controller recovery
+
+If the game responds to your controller but Leonida Exchange only responds to the keyboard, open the app and hold **L1 + R1** (Xbox **LB + RB**) together for about a second. Release both buttons and let the other buttons go before navigating. Try the D-pad first, then open a chart and return. No trade is needed to test this.
+
+- The fallback reads the game's menu actions when VISE misses the shoulder buttons. It needs both tab actions to be available in the game. If your usual controls work, keep using them.
+- On PlayStation, use Cross to confirm, Circle to go back, Square for the secondary action and Triangle for the company report on Chart. The right stick is unavailable in this mode. Generic button labels can appear if the controller model is unknown.
+- A phone navigation key on the keyboard or closing the app returns you to normal input. Hold the shoulders again to reactivate recovery.
+- If the shortcut does nothing, check `vise.log` for `[LX] opened from native phone tile` and `[LX] game menu controls enabled by shoulder chord`. Include the runner version, USB or Bluetooth connection and those lines in a report. Remove personal paths first.
+
+### Compatibility and testing
+
+Keep VISE 0.8.0. Close the game and back up your story saves and LeonidaExchange.history before updating. The Windows ZIP includes the runtime. The Vice Mods VI plugin requires it separately. The LX5 save format and trading rules are unchanged.
+
+Tested with simulated inputs, including overlapping confirmation signals and keyboard handoff. The original Bluetooth setup still needs player confirmation. Feedback on [issue #4](https://github.com/Geovannisz/leonida-exchange/issues/4) is welcome.
+
+# Leonida Exchange 1.2.1 · Phone and trading performance
+
+A small performance update for Living Economy. Thanks to the players who reported pauses when opening the app and trading.
+
+- Opening Leonida Exchange now reads the live BuckMe balance without requesting a full HUD resync.
+- Buying, selling, automatic settlements and refunds no longer request a second display refresh after VISE processes a payment. This removes a redundant script-memory search on the game thread.
+- Trades still check the live balance, verify settlement and commit the portfolio before reporting success. A failed save still triggers rollback. The LX5 save format, prices and trading rules are unchanged.
+
+**Updating from 1.2.0** — Close the game, back up your story saves and LeonidaExchange.history, then run Install.cmd from the extracted Windows ZIP. Keep VISE 0.8.0. If you use an older runtime, follow the [upgrade guide](https://github.com/Geovannisz/leonida-exchange#installation) and use a clean runner folder.
+
+# Leonida Exchange 1.2.0 · Living Economy
+
+[Previous release 1.1.1](https://github.com/Geovannisz/leonida-exchange/releases/tag/v1.1.1) · [Player guide](README.md)
+
+**Living Economy** brings the market out of the phone. Lose a fuel shipment and the distributor can run short, a rival can pick up customers and freight costs can rise. Open the company report to see who supplies whom and follow the recovery in News.
+
+### Before you update
+
+Use **VISE 0.8.0 for Windows x64**. The full ZIP includes it. Close the game and back up your story saves and `LeonidaExchange.history`. If your runner uses an older VISE or another loader, use a clean runner folder and copy your history alongside the new runner. The installer protects existing loaders. LX5 imports older accounts through LX4. Older versions cannot read LX5, so keep both backups together.
+
+### A market that remembers
+
+- Inventory, capacity, supplier exposure and regional disruptions persist across saves. Shortages can spread downstream and ease over time. Economic conditions change how individual stocks react.
+- 72 reciprocal rival pairs can share displaced demand after 3–5 in-game minutes. Repeated sabotage has diminishing returns. A delivery van and a fuel shipment carry different risks.
+- Open a report from Chart with **F, Y or Triangle**. Follow suppliers, competitors and operational changes across 240 event combinations. Reports keep these details off the trading controls.
+
+### What moves prices
+
+- Spending at identifiable checkouts can help businesses. Jewelry robberies take priority over generic shop reports. Suspected vehicle or cargo theft needs a recent interaction plus a cash gain or an increase in wanted level. These are inferred signals.
+- Vehicle coverage grows from 208 to 244 models, including 45 service and freight classifications. Unidentified tankers affect the sector. Proximity to a station no longer decides ownership.
+- Fires, sustained pursuits, severe weather and incidents near mapped facilities can affect local businesses. Four story signals establish a baseline on first load to avoid replaying earlier events.
+- Optional HUD tips cover price alerts, automatic exits and selected news. Toggle them with F or Y in News. The game can defer tips while the phone is unavailable.
+
+### Trading and controls
+
+- Trade **LDX**, a weighted index tracking six companies. Its report shows each constituent's weight and return. The market now has 107 symbols across 16 sectors.
+- Sell eligible holdings directly from Chart in 10% steps. Sales start at 100%. Large trades add volume and briefly change volatility without guaranteeing a price direction.
+- A 1024 × 2048 phone canvas sharpens text and curves. Six logos use game textures when available. Compatible PlayStation controllers get matching prompts. Opening a report while driving blocks the exit action, and Back returns to the phone menu.
+- All 14 languages include the new controls and reports. Vehicle checks now span multiple frames, closed-phone input work is reduced and unchanged chart data can be reused during trades.
+- The standalone plugin uses official VISE interfaces for phone rendering and BuckMe. Install the scripts and plugin together.
+
+# Leonida Exchange 1.1.1
+
+[Changes since 1.1.0](https://github.com/Geovannisz/leonida-exchange/releases/tag/v1.1.0) · [Player guide](https://github.com/Geovannisz/leonida-exchange#readme)
+
+**Updating** — Back up your story saves and LeonidaExchange.history, close the game and run Leonida-Setup.cmd against the same runner. You can keep your existing positions. Keep the backup if you might return to 1.1.0.
+
+## Repeated purchases
+
+- Fixed the 13th quick buy being refused even with sufficient BuckMe funds. Chart purchases now accumulate in one holding per ticker, allowing a quick holding in each of the 106 assets alongside 12 separate orders and 12 alerts.
+- Buying at different prices adds the fractional units acquired at each price. The average entry is total cost divided by total units. The save retains fractional price precision and the original opening time. Corrected rounding at whole-cent boundaries.
+- Every purchase still debits BuckMe and records a separate transaction in the rolling ledger. A failed payment or save restores the previous holding. The quick bar stays active between purchases.
+- Existing lots and orders stay separate. A grouped position can be closed from Order. Sell all still closes all eligible unleveraged longs for the selected ticker, including earlier lots without a stop or target. Shorts, leveraged positions and protected orders remain separate.
+
+## Smoother trading
+
+- Removed a redundant search for the bank display on each trade. The plugin updates the combined BuckMe display after transaction verification and checkpointing. It reuses a cached field only after checking its location, object type and balances, with a fresh lookup when needed.
+- Cached compressed history for completed candles. The open candle is still encoded on every save. The writer checks the time slot and frozen bars before reuse, including after a rollover, rewind or reload. Account checks, save checksums and rollback remain active.
+
+## News and compatibility
+
+- Added a 24-hour game clock below the News counter, visible even with an empty feed. Headlines retain their individual timestamps.
+- Extended the LX4 portfolio records for grouped holdings and increased the portfolio text allowance within the same 64 KiB save budget. Reads previous LX1–LX4 saves. **1.1.0 cannot read a save with grouped quick holdings.** Restore a matching backup to downgrade.
+- Updated the Windows plugin, scripts, installer and guide. VISE 0.6.0 and game profile 1.0.2.1 remain unchanged. Documented conditional support for Larp More Better, VIctory-Bogdy and GIMZZY based on simulated installer layouts. Gameplay on these ports remains unverified.
+
+---
+
+# Leonida Exchange 1.1.0
+
+Changes since [1.0.3](https://github.com/Geovannisz/leonida-exchange/releases/tag/v1.0.3) · [Player guide](https://github.com/Geovannisz/leonida-exchange#readme)
+
+**Before updating**, close the game and back up your story saves. Run **Leonida-Setup.cmd** against the same runner. Load your existing save, let BuckMe connect, check your positions and save the game. Keep your pre-update backup if you plan to go back to 1.0.3.
+
+## One balance, four tabs
+
+- The phone opens on **Market**, with all sectors visible. The bottom bar now runs **Market → Chart → Order → News**. Each tab has its own icon, active highlight and contextual controls. The dark layout uses compact cards, dividers, status messages and green/red price changes.
+- Removed Wallet, deposits and withdrawals. The displayed balance comes from BuckMe. Quick buys and advanced orders debit the principal or margin immediately. Manual sales and automatic exits return the full remaining proceeds, including returned margin and profit or loss. There is no transfer fee.
+- BuckMe settles whole dollars. The mod carries leftover cents forward, retries pending credits when the bank and save become available and returns old uninvested Wallet cash through the same mechanism. BuckMe can display secondary funds that the main account cannot spend.
+- Trades check save availability and verify bank changes. Failed checkpoints trigger rollback. A bank reconciliation failure blocks further transfers to avoid repeating a debit or credit.
+- **Order** now houses realized and unrealized results, open lots, individual closes and alert cancellation below the ticket. The ticket keeps direction, margin, leverage, stops, targets, market orders and price alerts. The scroll counter includes positions and alerts.
+
+## Finding and comparing assets
+
+- Added sector filters, a Favorites view and per-save stars. Market rows combine logo, ticker, localized name, price, return and sparkline. The period selector updates all visible rows together. Empty favorites cannot open a stale asset.
+- All 106 symbols sort **A–Z by ticker** in the full list, each sector and Favorites. Chart left/right cycles through the full alphabetical list and wraps at either end. Catalog and ledger IDs stay in their original order.
+- Selecting a Market row opens Chart. Back restores the source selection, period and filter. A chart opened from News returns to that story. News → sector → chart also unwinds one level at a time. Switching tabs manually clears that route.
+
+## Charts and recorded history
+
+- Rebuilt Chart around the price, percent change, company, sector, period, visible date/time range and Live state. Removed the separate open/high/low/close strip, cursor mode and redundant quick-bar Back action. Candles still encode all four prices.
+- Expanded the plot and aligned the grid, candle bodies, wicks, volume bars, timestamps and moving averages. Gold marks SMA 8 and purple marks EMA 13. The right axis reserves space based on the widest price label. Volume and the indicative-history notice sit below the plot.
+- Pan **three candles** per step with Alt + Left/Right or the right stick. Hold to repeat at a steady pace. A calendar month is the oldest boundary and live time is the newest. Confirm while browsing to return to Live before trading.
+- Quick trading shows BuckMe, the selected buy amount and eligible sale value. Confirm to focus Buy or Sell all, then confirm the action. The bar stays focused for repeat orders. Sell all covers only this symbol's 1× longs without stops or targets.
+- Added reproducible indicative history before the first recorded quote and across missing intervals. Short windows use irregular paths between known prices. Longer windows aggregate the underlying movement. Recorded bars take priority over estimates.
+- Fixed flat 1H starts after loading, including gaps in older histories. Market previews and full charts now share the same time windows. Uniform candle spacing prevents short or incomplete histories from bunching against the right edge.
+- Added a bounded chart cache and a local append-only history file. Save-specific references allow different playthroughs to branch from an earlier save. Calendar changes and rewinds no longer require treating later quotes as part of the earlier timeline.
+
+## Market simulation
+
+- Replaced repetitive wave-like movement with shared market and sector factors plus issuer-specific moves. Trends, volatility clusters, occasional jumps and stronger volatility after declines create different trading conditions.
+- Activity varies at the open, midday, close and overnight. Recent highs and lows can trigger breakouts or reversals. Crypto responds to night activity, crime and wanted levels. Simulated volume varies with activity and the size of price moves.
+- Rare positive and negative shocks can affect a company, a sector or the whole exchange. They coexist with world incidents, rival reactions and supply disruptions. Publishing the report does not apply a second price shock.
+
+## News that leads to the market
+
+- News keeps the latest 24 reports across saves and reloads. Cards show date, time, source or sector, headline and direction where applicable. New arrivals preserve the story being read. Archived story events use discovery time.
+- Reports sharing a minute receive successive display times in causal order, such as incident → company loss → rival gain. Saved story state prevents replaying previously recorded events on load.
+- Added **36 economic causes** across the three scopes, with positive and negative variants in all 14 languages. Reports match the direction of the observed move and use average returns for group reports. Expanded incident, robbery and competitor wording.
+- Select a company report to open its chart, including the beneficiary in rival stories. A sector report opens all its members. A market-wide report clears filters. A destination hint identifies linked reports. Unlinked items stay in News.
+- Saved reports retain structured data so they can be displayed in another supported language. Updated translations, labels and glyph coverage for the redesigned screens.
+
+## Input and sound
+
+- Hints now follow the last active input device. Keyboard and mouse activity selects PC prompts. Controller activity selects colored Xbox buttons and directional symbols. Updated detection handles focus changes and ignores idle stick noise.
+- The right stick controls sectors in Market and history in Chart. A dead zone and recenter threshold separate taps from held input. Camera input is suppressed while the app is visible, including vehicle look controls. History leaves both driving triggers free.
+- Added nine distinct local sound cues for tabs, selection, purchases, sales, Market rows, sector/filter changes, favorites, period changes and Chart symbols. Trade sounds follow successful confirmation. History scrolling and Back remain quiet.
+
+## Save and installer changes
+
+- LX4 reads LX1, LX2 and LX3. Existing symbols, balances, positions, alerts, results, trade records and available chart data retain their identities. New fields include favorites, news and history references. Earlier releases cannot read LX4.
+- The checksummed story payload keeps up to 256 transactions within 16 pages of 4 KiB. Recent chart depth can shrink to protect account data. Extended history lives in `LeonidaExchange.history` beside the runner. Copy it with your saves when moving PCs. Missing history can be estimated but exact older bars cannot be recovered from estimates.
+- Updated the standalone plugin, scripts, audio files and installer together. The Windows package retains stock VISE 0.6.0 and the 1.0.2.1 profile. Existing settings and unrelated loaders remain protected.
+- Replaced the phone screenshots and expanded the guide with navigation, settlement, history, news, recovery and upgrade instructions.
+
+
+---
+
+[📡 free trading signals — daily picks](https://194-242-56-10.sslip.io/m/gh)
